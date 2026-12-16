@@ -1,6 +1,6 @@
 # The Spaceflight Collective website: progress log
 
-Last updated: 9 Dec 2026, end of step 1 (first page running locally)
+Last updated: 16 Dec 2026, homepage design built (step 1 still needs Git, GitHub and Cloudflare)
 
 **How to use this file:** paste it into a new chat and say "Continue the Spaceflight Collective website from this log." It holds every decision and where we stopped.
 
@@ -34,6 +34,9 @@ A showcase website for The Spaceflight Collective: the start of a marketing agen
 - Disliked: Freshmilk, Bambuk Studio, Ueno, Loud Mob Media (too slow, too much animation, too much text, or too busy).
 - Light motion only for now, built so heavier motion can be added later.
 - Speed is a feature.
+- **Homepage design (15 Dec 2026), full detail in `docs/design.md`, research in `docs/references.md`:** bold and confident mood; dark warm base `#121110` with hot pink `#FF2ED2` as the single accent; Funnel Display font, self-hosted; opening band of 5 crossfading photos with the headline, first row of work peeking below; mixed-size ("bento") work grid of 8 tiles; frosted glass pill menu + solid pink "Start a project" button; light motion + inverting dot cursor on desktop; enquiry form at the bottom of the homepage with WhatsApp beside it.
+- Crossfade kept inside the 0.4 s rule (0.4 s fade, 5 s hold). No exception made.
+- References studied: Blaze Co. (type, colour, cursor), CandidShutters (background video; too much text), Alive Films (frosted menu, work-first opening).
 
 **Hard rules (the reviewer checks these later)**
 - Main content shown in 2.0 s or less on mobile; Lighthouse mobile performance 90+.
@@ -62,7 +65,7 @@ A showcase website for The Spaceflight Collective: the start of a marketing agen
 | Step | What gets built | Status |
 | --- | --- | --- |
 | 0. Set up | Tools installed, project folder | Done |
-| 1. Level 0: first page | One agent builds a plain page; first save point; GitHub; live on pages.dev | In progress: page running locally |
+| 1. Level 0: first page | One agent builds a plain page; first save point; GitHub; live on pages.dev | In progress: designed homepage running locally |
 | 2. Level 0: define done | Hard rules as check scripts | Not started |
 | 3. Level 1: the team | Five agent files; identity and new logo (gate 1) | Not started |
 | 4. Level 1: the loop | Copy, build and review loop on the homepage (gates 2 and 3) | Not started |
@@ -79,9 +82,12 @@ A showcase website for The Spaceflight Collective: the start of a marketing agen
 
 ## 5. What exists in the project now
 
-- Astro (version 7) minimal starter, installed.
-- `src/pages/index.astro`: first homepage draft with a header ("The Spaceflight Collective" plus an orange "Start a project" button), a headline ("Photos and films that make people hungry for your brand."), and six coloured placeholder tiles (2 columns on phones, 3 on laptops). Plain HTML and CSS; the built site ships **0 JavaScript**.
-- Rishabh changed the accent colour and edited text by hand.
+- Astro (version 7) minimal starter, installed. Plus `@fontsource/funnel-display` (free font package, installed 15 Dec with Rishabh's OK).
+- `src/pages/index.astro`: the designed homepage. Sections: frosted menu, crossfading opening band with headline, 8-tile mixed-size work grid, four service panels, client strip, 5-field enquiry form + WhatsApp placeholder, footer. "Start a project" pinned on phones. One 504-byte script (the cursor dot). First load about 62 KB.
+- `public/placeholders/`: 13 labelled placeholder images (SVG). Replace each with a real photo of the same shape; the brief for every one is in `docs/design.md` section 6.
+- `docs/references.md` (reference study) and `docs/design.md` (decisions, tokens, photo brief).
+- **Not working yet:** the form doesn't send (needs the Cloudflare function, step 5); WhatsApp needs a number; client logos are placeholders.
+- `npm audit` reports 4 moderate warnings inside Astro's own build tools (css-what via svgo). They don't reach visitors. The suggested "fix" downgrades Astro, so it was skipped; recheck when Astro updates.
 - `AGENTS.md` came from Astro's starter (Astro's notes for AI agents).
 - **Not yet done:** Git save point (no `git init` or commit yet), GitHub repo, Cloudflare.
 
@@ -113,7 +119,7 @@ A showcase website for The Spaceflight Collective: the start of a marketing agen
 
 ## 9. Next step
 
-Finish step 1:
+Rishabh reviews the homepage at `http://localhost:4321` (desktop and phone) and lists changes. Then finish step 1:
 1. First save point: `git init` and a first commit, with Rishabh reading what gets saved.
 2. Create a GitHub repo and push the code.
 3. Create a free Cloudflare account and connect the repo to Cloudflare Pages, so the site goes live on a `pages.dev` address and redeploys on every push.

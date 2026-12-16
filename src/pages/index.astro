@@ -1,13 +1,41 @@
 ---
-// The six work tiles. Swap these for real projects when the work arrives.
-const work = [
-	{ client: "Restaurant launch", type: "Photography" },
-	{ client: "Café menu shoot", type: "Photography" },
-	{ client: "Cloud kitchen campaign", type: "Video" },
-	{ client: "Snack brand launch", type: "Video" },
-	{ client: "Bar opening night", type: "Photo + Video" },
-	{ client: "Beverage brand social", type: "Social content" },
+// Fonts: Funnel Display, served from our own site (no Google request).
+import "@fontsource/funnel-display/latin-400.css";
+import "@fontsource/funnel-display/latin-500.css";
+import "@fontsource/funnel-display/latin-700.css";
+
+// Opening band: photos that fade into each other.
+// Swap each placeholder file for a real photo with the same name. Briefs live in docs/design.md.
+const heroPhotos = [
+	{ src: "/placeholders/hero-1.svg", alt: "Placeholder: burger, side-on, cheese melting", brief: "Burger, side-on · melting cheese · warm rim light" },
+	{ src: "/placeholders/hero-2.svg", alt: "Placeholder: North Indian spread from above", brief: "North Indian spread, overhead · hands reaching in" },
+	{ src: "/placeholders/hero-3.svg", alt: "Placeholder: cocktail being poured at a bar", brief: "Cocktail pour at the bar · amber light" },
+	{ src: "/placeholders/hero-4.svg", alt: "Placeholder: wood-fired pizza leaving the oven", brief: "Wood-fired pizza from the oven · flames behind" },
+	{ src: "/placeholders/hero-5.svg", alt: "Placeholder: drink can on a bold warm backdrop", brief: "Product hero shot · bold warm backdrop" },
 ];
+
+// Work grid. "area" decides each tile's shape in the mixed-size grid (see .work-grid CSS).
+const work = [
+	{ area: "a", client: "Client name", project: "Restaurant campaign", service: "Photography", src: "/placeholders/work-1.svg", w: 1200, h: 1200, alt: "Placeholder: chef plating a dish" },
+	{ area: "b", client: "Client name", project: "Café launch", service: "Photography", src: "/placeholders/work-2.svg", w: 800, h: 1200, alt: "Placeholder: latte art from above" },
+	{ area: "d", client: "Client name", project: "Dessert menu", service: "Photography", src: "/placeholders/work-4.svg", w: 800, h: 800, alt: "Placeholder: glossy chocolate dessert" },
+	{ area: "e", client: "Client name", project: "Beverage launch", service: "Product", src: "/placeholders/work-5.svg", w: 800, h: 800, alt: "Placeholder: cold drink can with condensation" },
+	{ area: "f", client: "Client name", project: "Brand film", service: "Video", src: "/placeholders/work-6.svg", w: 800, h: 1200, alt: "Placeholder: crew lighting a dish on set" },
+	{ area: "c", client: "Client name", project: "Cloud kitchen", service: "Photography", src: "/placeholders/work-3.svg", w: 1600, h: 800, alt: "Placeholder: biryani shown on a delivery app" },
+	{ area: "h", client: "Client name", project: "Bakery social", service: "Social content", src: "/placeholders/work-8.svg", w: 800, h: 1200, alt: "Placeholder: bakery Instagram grid on a phone" },
+	{ area: "g", client: "Client name", project: "Snack packaging", service: "Design", src: "/placeholders/work-7.svg", w: 1600, h: 800, alt: "Placeholder: snack packs on a beige set" },
+];
+
+const services = [
+	{ title: "F&B photography", line: "Dishes, drinks and spaces. Lit to look as good as they taste." },
+	{ title: "Product photography", line: "Bold, clean shots for packs, listings and launches." },
+	{ title: "Brand films and social video", line: "Short films and reels made for the scroll." },
+	{ title: "Design", line: "Menus, packaging and social posts that match the photos." },
+];
+
+const clients = ["Olive Garden", "PF Chang's", "Client logo", "Client logo", "Client logo", "Client logo"];
+const needs = ["Photography", "Video", "Design", "Social content", "Not sure yet"];
+const budgets = ["Up to ₹50k", "₹50k–1L", "₹1L–2L", "₹2L–4L", "₹4L+"];
 ---
 
 <html lang="en">
@@ -16,38 +44,168 @@ const work = [
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="The Spaceflight Collective is a marketing agency for consumer brands, strong in photography and video. Food and drink is our specialty." />
+		<meta name="description" content="The Spaceflight Collective is a marketing studio for food, drink and consumer brands. Photography, film and design from Delhi NCR." />
 		<title>The Spaceflight Collective</title>
 	</head>
 	<body>
+		<a class="skip" href="#work">Skip to work</a>
+
 		<header class="site-header">
 			<a class="logo" href="/">The Spaceflight Collective</a>
-			<a class="button" href="#contact">Start a project</a>
+			<nav class="menu" aria-label="Main">
+				<a href="#work">Work</a>
+				<a href="#services">Services</a>
+				<a href="#contact">Contact</a>
+			</nav>
+			<a class="button header-cta" href="#contact">Start a project</a>
 		</header>
 
 		<main>
-			<h1>Photos and films that make people hungry for your brand.</h1>
+			<!-- Opening band: photos crossfade, headline on top -->
+			<section class="hero" aria-label="Introduction">
+				<div class="slides">
+					{heroPhotos.map((p, i) => (
+						<figure class="slide" style={`--i: ${i}`}>
+							<img
+								src={p.src}
+								alt={i === 0 ? p.alt : ""}
+								width="1600"
+								height="900"
+								loading={i === 0 ? "eager" : "lazy"}
+								fetchpriority={i === 0 ? "high" : "low"}
+								decoding="async"
+							/>
+							<figcaption aria-hidden="true">Placeholder photo · {p.brief}</figcaption>
+						</figure>
+					))}
+				</div>
+				<div class="hero-text wrap">
+					<h1>Photos and films that make people hungry for your brand.</h1>
+					<p>A Delhi NCR studio for food, drink and consumer brands. We shoot, film and design.</p>
+				</div>
+			</section>
 
-			<ul class="work-grid">
-				{work.map((item, i) => (
-					<li class="tile">
-						<span class="tile-tag">Placeholder {i + 1}</span>
-						<span class="tile-label">
-							<strong>{item.client}</strong>
-							<span>{item.type}</span>
-						</span>
-					</li>
-				))}
-			</ul>
+			<!-- Work: mixed-size grid -->
+			<section id="work" class="work wrap" aria-labelledby="work-title">
+				<h2 id="work-title" class="eyebrow">Selected work</h2>
+				<ul class="work-grid">
+					{work.map((t, i) => (
+						<li class="tile" style={`grid-area: ${t.area}`}>
+							<img src={t.src} alt={t.alt} width={t.w} height={t.h} loading={i < 4 ? "eager" : "lazy"} decoding="async" />
+							<span class="tile-label">
+								<strong>{t.client}</strong>
+								<span>{t.project} · {t.service}</span>
+							</span>
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<!-- Services -->
+			<section id="services" class="services wrap" aria-labelledby="services-title">
+				<h2 id="services-title" class="section-title">What we make</h2>
+				<ul class="service-grid">
+					{services.map((s, i) => (
+						<li class="service" tabindex="0">
+							<span class="service-num">0{i + 1}</span>
+							<h3>{s.title}</h3>
+							<p>{s.line}</p>
+						</li>
+					))}
+				</ul>
+				<p class="also">We also do: campaign and creative direction · social content strategy.</p>
+			</section>
+
+			<!-- Clients -->
+			<section class="clients wrap" aria-labelledby="clients-title">
+				<h2 id="clients-title" class="eyebrow">Brands behind our lens</h2>
+				<ul class="client-row">
+					{clients.map((c) => <li>{c}</li>)}
+				</ul>
+				<p class="credit">Shot by Spaceflight Productions.</p>
+			</section>
+
+			<!-- Enquiry -->
+			<section id="contact" class="contact wrap" aria-labelledby="contact-title">
+				<div class="contact-intro">
+					<h2 id="contact-title" class="section-title">Start a project</h2>
+					<p>Five quick questions. Under a minute. We reply within one working day.</p>
+					<span class="whatsapp" aria-disabled="true">WhatsApp us · number coming soon</span>
+				</div>
+
+				<!-- Sending goes live in step 5, when the Cloudflare function exists. -->
+				<form class="form" action="/api/enquiry" method="post">
+					<label class="field">
+						<span>Your name</span>
+						<input name="name" type="text" autocomplete="name" required />
+					</label>
+					<label class="field">
+						<span>Brand</span>
+						<input name="brand" type="text" autocomplete="organization" required />
+					</label>
+					<fieldset class="chips">
+						<legend>What do you need?</legend>
+						{needs.map((n) => (
+							<label class="chip"><input type="checkbox" name="need" value={n} /><span>{n}</span></label>
+						))}
+					</fieldset>
+					<fieldset class="chips">
+						<legend>Budget</legend>
+						{budgets.map((b) => (
+							<label class="chip"><input type="radio" name="budget" value={b} required /><span>{b}</span></label>
+						))}
+					</fieldset>
+					<label class="field">
+						<span>Email or phone</span>
+						<input name="contact" type="text" autocomplete="email" required />
+					</label>
+					<button class="button" type="submit">Send enquiry</button>
+				</form>
+			</section>
 		</main>
+
+		<footer class="site-footer wrap">
+			<span>The Spaceflight Collective</span>
+			<span>Delhi NCR · © 2026</span>
+		</footer>
+
+		<!-- Pinned on phones so "Start a project" is always one tap away -->
+		<a class="button pinned-cta" href="#contact">Start a project</a>
+
+		<!-- Desktop cursor dot -->
+		<div class="cursor" aria-hidden="true"><span></span></div>
+
+		<script>
+			// Dot cursor: only for a mouse, and never for people who ask for less motion.
+			const dot = document.querySelector<HTMLElement>(".cursor");
+			const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+			const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+			if (dot && fine && !calm) {
+				document.documentElement.classList.add("has-cursor");
+				addEventListener("pointermove", (e) => {
+					dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+				}, { passive: true });
+				document.addEventListener("pointerover", (e) => {
+					const t = e.target as Element;
+					dot.classList.toggle("is-big", !!t.closest("a, button, label, .tile, .service"));
+				});
+			}
+		</script>
 	</body>
 </html>
 
 <style is:global>
 	:root {
-		--ink: #111111;
-		--paper: #faf7f2;
+		--bg: #121110;
+		--surface: #1c1a18;
+		--text: #f6f1e9;
+		--muted: #b9b2a8;
 		--accent: #ff2ed2;
+		--on-accent: #121110;
+		--radius: 24px;
+		--gutter: clamp(1rem, 4vw, 3rem);
+		--section: clamp(4rem, 9vw, 8.75rem);
+		--font: "Funnel Display", system-ui, sans-serif;
 	}
 
 	* {
@@ -55,114 +213,604 @@ const work = [
 		margin: 0;
 	}
 
+	html {
+		scroll-behavior: smooth;
+	}
+
 	body {
-		font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-		background: var(--paper);
-		color: var(--ink);
-		line-height: 1.4;
+		font-family: var(--font);
+		background: var(--bg);
+		color: var(--text);
+		font-size: 1.0625rem;
+		line-height: 1.6;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	img {
+		display: block;
+		max-width: 100%;
+		height: auto;
+	}
+
+	ul {
+		list-style: none;
+		padding: 0;
+	}
+
+	a {
+		color: inherit;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		*::before,
+		*::after {
+			transition-duration: 0s !important;
+		}
 	}
 </style>
 
 <style>
-	.site-header {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: 1rem;
-		padding: 1rem clamp(1rem, 4vw, 3rem);
+	.wrap {
+		max-width: 1400px;
+		margin-inline: auto;
+		padding-inline: var(--gutter);
 	}
 
-	.logo {
-		font-weight: 800;
-		font-size: 1rem;
-		color: var(--ink);
-		text-decoration: none;
+	/* Menu links land below the fixed header, not under it */
+	section[id] {
+		scroll-margin-top: 5.5rem;
 	}
 
-	.button {
+	.skip {
+		position: absolute;
+		left: 1rem;
+		top: -3rem;
+		z-index: 50;
 		background: var(--accent);
-		color: #ffffff;
-		font-weight: 700;
-		font-size: 0.9rem;
-		padding: 0.6rem 1.1rem;
+		color: var(--on-accent);
+		padding: 0.5rem 1rem;
+		border-radius: 999px;
+	}
+	.skip:focus {
+		top: 1rem;
+	}
+
+	/* ---------- Buttons ---------- */
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--accent);
+		color: var(--on-accent);
+		font: 700 0.95rem/1 var(--font);
+		padding: 0.85rem 1.4rem;
+		border: 0;
 		border-radius: 999px;
 		text-decoration: none;
 		white-space: nowrap;
+		cursor: pointer;
+		transition: background-color 0.2s, color 0.2s;
+	}
+	.button:hover {
+		background: var(--text);
 	}
 
-	.button:hover,
-	.button:focus-visible {
-		background: var(--ink);
+	/* ---------- Header ---------- */
+	.site-header {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 20;
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		gap: 1rem;
+		padding: 1rem var(--gutter);
+		border-bottom: 1px solid transparent;
 	}
 
-	main {
-		padding: 0.5rem clamp(1rem, 4vw, 3rem) 3rem;
+	.logo {
+		font-weight: 700;
+		font-size: 1.05rem;
+		line-height: 1.1;
+		text-decoration: none;
+		max-width: 14ch;
+	}
+
+	/* Frosted glass pill: blurs whatever is behind it */
+	.menu {
+		display: flex;
+		gap: 0.25rem;
+		padding: 0.35rem;
+		border-radius: 999px;
+		background: rgba(18, 17, 16, 0.75);
+		border: 1px solid rgba(246, 241, 233, 0.18);
+	}
+	@supports (backdrop-filter: blur(12px)) {
+		.menu {
+			background: rgba(246, 241, 233, 0.1);
+			backdrop-filter: blur(12px);
+		}
+	}
+	.menu a {
+		text-decoration: none;
+		font-size: 0.95rem;
+		font-weight: 500;
+		padding: 0.5rem 1rem;
+		border-radius: 999px;
+		transition: background-color 0.2s;
+	}
+	.menu a:hover {
+		background: rgba(246, 241, 233, 0.14);
+	}
+
+	/* Once the photos scroll away, the header bar turns solid so nothing slides under the logo.
+	   Browsers without scroll-linked animation get a soft dark backing all the time. */
+	.site-header {
+		background: rgba(18, 17, 16, 0.85);
+	}
+	@supports (animation-timeline: scroll()) {
+		.site-header {
+			background: transparent;
+			animation: go-solid linear both;
+			animation-timeline: scroll();
+			animation-range: 35vh 55vh;
+		}
+		@keyframes go-solid {
+			to {
+				background: rgba(18, 17, 16, 0.98);
+				border-bottom-color: rgba(246, 241, 233, 0.08);
+			}
+		}
+	}
+
+	.header-cta {
+		justify-self: end;
+	}
+
+	/* ---------- Opening band ---------- */
+	.hero {
+		position: relative;
+		height: 68svh;
+		min-height: 440px;
+		padding-top: 7.5rem; /* room for the header and caption chip */
+		overflow: hidden;
+		display: flex;
+		align-items: flex-end;
+	}
+
+	.slides,
+	.slide {
+		position: absolute;
+		inset: 0;
+	}
+
+	.slide img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	/* Placeholder brief: a small chip under the menu, away from the headline */
+	.slide figcaption {
+		position: absolute;
+		z-index: 1;
+		top: 5.75rem;
+		right: var(--gutter);
+		max-width: calc(100% - 2 * var(--gutter));
+		font-size: 0.75rem;
+		font-weight: 500;
+		padding: 0.35rem 0.8rem;
+		border-radius: 999px;
+		background: rgba(18, 17, 16, 0.6);
+		color: var(--muted);
+	}
+
+	.slide {
+		margin: 0;
+		/* 5 photos x 5 s each. Fade is 0.4 s (1.6% of 25 s). */
+		animation: crossfade 25s infinite;
+		animation-delay: calc(var(--i) * 5s - 25s);
+	}
+
+	@keyframes crossfade {
+		0%,
+		20% {
+			opacity: 1;
+		}
+		21.6%,
+		98.4% {
+			opacity: 0;
+		}
+		100% {
+			opacity: 1;
+		}
+	}
+
+	/* Dark fade so text stays readable on any photo */
+	.slide::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(to bottom, rgba(18, 17, 16, 0.55), transparent 30%),
+			linear-gradient(to top, rgba(18, 17, 16, 0.92), rgba(18, 17, 16, 0.2) 55%, transparent);
+	}
+
+	.hero-text {
+		position: relative;
+		width: 100%;
+		padding-bottom: clamp(1.5rem, 4vw, 3rem);
 	}
 
 	h1 {
-		font-size: clamp(1.75rem, 5vw, 3.75rem);
-		font-weight: 900;
-		line-height: 1.05;
-		letter-spacing: -0.02em;
+		/* Grows with screen width, but also stays small enough on short screens */
+		font-size: clamp(2.4rem, min(6.2vw, 8.5svh), 5.5rem);
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.025em;
 		max-width: 18ch;
-		margin-bottom: 1.5rem;
 	}
 
-	/* Two columns on phones, three on wider screens. */
+	.hero-text p {
+		margin-top: 1rem;
+		max-width: 38ch;
+		color: var(--muted);
+		font-size: clamp(1rem, 1.4vw, 1.2rem);
+	}
+
+	/* ---------- Work: mixed-size grid ---------- */
+	.work {
+		padding-top: 1.25rem;
+		padding-bottom: var(--section);
+	}
+
+	.eyebrow {
+		font-size: 0.8rem;
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.14em;
+		color: var(--muted);
+		margin-bottom: 1rem;
+	}
+
+	/* Phones: 2 columns */
 	.work-grid {
-		list-style: none;
-		padding: 0;
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
 		gap: 0.75rem;
-		max-width: 90%; /* Boxes are 10% smaller than full width. */
+		grid-template-columns: repeat(2, 1fr);
+		grid-auto-rows: 44vw;
+		grid-template-areas:
+			"a a"
+			"a a"
+			"b d"
+			"b e"
+			"c c"
+			"f h"
+			"f h"
+			"g g";
 	}
 
+	/* Laptops: 4 columns, every row filled */
 	@media (min-width: 800px) {
 		.work-grid {
-			grid-template-columns: repeat(3, 1fr);
 			gap: 1rem;
+			grid-template-columns: repeat(4, 1fr);
+			grid-auto-rows: clamp(180px, 17vw, 260px);
+			grid-template-areas:
+				"a a b d"
+				"a a b e"
+				"f c c h"
+				"f g g h";
 		}
 	}
 
 	.tile {
 		position: relative;
-		aspect-ratio: 4 / 5;
-		border-radius: 12px;
 		overflow: hidden;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		padding: 0.75rem;
-		color: #ffffff;
-		background: linear-gradient(160deg, #ff7a45, #c2185b);
+		border-radius: var(--radius);
+		background: var(--surface);
 	}
 
-	/* A different colour for each placeholder so the grid feels alive. */
-	.tile:nth-child(2) { background: linear-gradient(160deg, #ffb300, #e65100); }
-	.tile:nth-child(3) { background: linear-gradient(160deg, #26a69a, #00495a); }
-	.tile:nth-child(4) { background: linear-gradient(160deg, #7e57c2, #311b92); }
-	.tile:nth-child(5) { background: linear-gradient(160deg, #ef5350, #4a0d1a); }
-	.tile:nth-child(6) { background: linear-gradient(160deg, #42a5f5, #0d2a6b); }
+	.tile img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.3s ease;
+	}
 
-	.tile-tag {
-		align-self: flex-start;
-		font-size: 0.7rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		background: rgba(0, 0, 0, 0.35);
-		padding: 0.25rem 0.5rem;
-		border-radius: 999px;
+	.tile:hover img {
+		transform: scale(1.04);
 	}
 
 	.tile-label {
+		position: absolute;
+		inset: auto 0 0;
 		display: flex;
 		flex-direction: column;
+		padding: 2.5rem 1rem 0.9rem;
+		background: linear-gradient(to top, rgba(18, 17, 16, 0.85), transparent);
 		font-size: 0.85rem;
+		color: var(--muted);
+		transition: color 0.3s;
+	}
+	.tile-label strong {
+		color: var(--text);
+		font-size: 1.05rem;
+	}
+	.tile:hover .tile-label {
+		color: var(--text);
 	}
 
-	.tile-label strong {
-		font-size: clamp(0.95rem, 2vw, 1.25rem);
+	/* ---------- Services ---------- */
+	.services {
+		padding-bottom: var(--section);
+	}
+
+	.section-title {
+		font-size: clamp(2rem, 4.5vw, 3.75rem);
+		font-weight: 700;
+		line-height: 1.05;
+		letter-spacing: -0.02em;
+		margin-bottom: 2rem;
+	}
+
+	.service-grid {
+		display: grid;
+		gap: 1rem;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	}
+
+	.service {
+		background: var(--surface);
+		border: 1px solid transparent;
+		border-radius: var(--radius);
+		padding: 1.5rem;
+		min-height: 220px;
+		display: flex;
+		flex-direction: column;
+		transition: border-color 0.2s, transform 0.3s;
+	}
+	.service:hover,
+	.service:focus-visible {
+		border-color: var(--accent);
+		transform: translateY(-4px);
+	}
+	.service-num {
+		color: var(--accent);
+		font-weight: 700;
+		margin-bottom: auto;
+	}
+	.service h3 {
+		font-size: 1.35rem;
+		line-height: 1.15;
+		margin-top: 2rem;
+	}
+	.service p {
+		color: var(--muted);
+		margin-top: 0.5rem;
+	}
+
+	.also {
+		margin-top: 1.5rem;
+		color: var(--muted);
+	}
+
+	/* ---------- Clients ---------- */
+	.clients {
+		padding-bottom: var(--section);
+	}
+	.client-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+	.client-row li {
+		border: 1px solid rgba(246, 241, 233, 0.16);
+		border-radius: 999px;
+		padding: 0.75rem 1.5rem;
+		font-size: clamp(1rem, 2vw, 1.35rem);
+		font-weight: 500;
+	}
+	.credit {
+		margin-top: 1rem;
+		font-size: 0.85rem;
+		color: var(--muted);
+	}
+
+	/* ---------- Enquiry ---------- */
+	.contact {
+		display: grid;
+		gap: 2rem;
+		padding-bottom: var(--section);
+	}
+	@media (min-width: 900px) {
+		.contact {
+			grid-template-columns: 1fr 1.3fr;
+			gap: 4rem;
+		}
+		/* Intro stays in view while the form scrolls past */
+		.contact-intro {
+			position: sticky;
+			top: 7rem;
+			align-self: start;
+		}
+	}
+
+	.contact-intro p {
+		color: var(--muted);
+		max-width: 32ch;
+	}
+
+	.whatsapp {
+		display: inline-block;
+		margin-top: 1.5rem;
+		padding: 0.75rem 1.25rem;
+		border-radius: 999px;
+		border: 1px solid rgba(246, 241, 233, 0.25);
+		color: var(--muted);
+		font-weight: 500;
+	}
+
+	.form {
+		display: grid;
+		gap: 1.5rem;
+		background: var(--surface);
+		border-radius: var(--radius);
+		padding: clamp(1.25rem, 3vw, 2.5rem);
+	}
+
+	.field {
+		display: grid;
+		gap: 0.4rem;
+		font-weight: 500;
+	}
+	.field input {
+		font: inherit;
+		font-weight: 400;
+		color: var(--text);
+		background: var(--bg);
+		border: 1px solid rgba(246, 241, 233, 0.2);
+		border-radius: 12px;
+		padding: 0.8rem 1rem;
+	}
+	.field input:focus {
+		border-color: var(--accent);
+		outline: none;
+	}
+
+	.chips {
+		border: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.chips legend {
+		font-weight: 500;
+		margin-bottom: 0.5rem;
+		padding: 0;
+	}
+	.chip {
+		position: relative;
+	}
+	/* The real checkbox stays for keyboards and screen readers; the pill is what you see */
+	.chip input {
+		position: absolute;
+		opacity: 0;
+		inset: 0;
+		margin: 0;
+	}
+	.chip span {
+		display: inline-block;
+		padding: 0.55rem 1rem;
+		border-radius: 999px;
+		border: 1px solid rgba(246, 241, 233, 0.25);
+		font-size: 0.95rem;
+		transition: background-color 0.2s, color 0.2s;
+	}
+	.chip input:checked + span {
+		background: var(--accent);
+		border-color: var(--accent);
+		color: var(--on-accent);
+	}
+	.chip input:focus-visible + span {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+
+	.form .button {
+		justify-self: start;
+	}
+
+	/* ---------- Footer ---------- */
+	.site-footer {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		padding-block: 2rem;
+		border-top: 1px solid rgba(246, 241, 233, 0.12);
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+
+	/* ---------- Phone layout ---------- */
+	.pinned-cta {
+		display: none;
+	}
+
+	@media (max-width: 759px) {
+		.site-header {
+			grid-template-columns: 1fr auto;
+		}
+		.header-cta {
+			display: none;
+		}
+		.menu a {
+			padding: 0.45rem 0.7rem;
+			font-size: 0.85rem;
+		}
+		.pinned-cta {
+			display: flex;
+			position: fixed;
+			left: 1rem;
+			right: 1rem;
+			bottom: 1rem;
+			z-index: 30;
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+		}
+		body {
+			padding-bottom: 5rem;
+		}
+	}
+
+	/* ---------- Cursor dot (desktop only, switched on by the script) ---------- */
+	.cursor {
+		display: none;
+	}
+	:global(.has-cursor) .cursor {
+		display: block;
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: 100;
+		pointer-events: none;
+		mix-blend-mode: difference;
+		transition: transform 0.12s ease-out;
+	}
+	.cursor span {
+		display: block;
+		width: 10px;
+		height: 10px;
+		margin: -5px 0 0 -5px;
+		border-radius: 50%;
+		background: #fff;
+		transition: transform 0.3s ease;
+	}
+	.cursor:global(.is-big) span {
+		transform: scale(4);
+	}
+
+	/* ---------- Less motion ---------- */
+	@media (prefers-reduced-motion: reduce) {
+		.slide {
+			animation: none;
+		}
+		.slide:not(:first-child) {
+			display: none;
+		}
+		.tile:hover img,
+		.service:hover {
+			transform: none;
+		}
 	}
 </style>
