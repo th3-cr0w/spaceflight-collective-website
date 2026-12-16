@@ -84,9 +84,15 @@ A showcase website for The Spaceflight Collective: the start of a marketing agen
 
 - Astro (version 7) minimal starter, installed. Plus `@fontsource/funnel-display` (free font package, installed 15 Dec with Rishabh's OK).
 - `src/pages/index.astro`: the designed homepage. Sections: frosted menu, crossfading opening band with headline, 8-tile mixed-size work grid, four service panels, client strip, 5-field enquiry form + WhatsApp placeholder, footer. "Start a project" pinned on phones. One 504-byte script (the cursor dot). First load about 62 KB.
-- `public/placeholders/`: 13 labelled placeholder images (SVG). Replace each with a real photo of the same shape; the brief for every one is in `docs/design.md` section 6.
+- **Real photos are in (16 Dec 2026).** Originals live in `OneDrive\Desktop\Es\ArbeitsZeit\Spacestagram\Website\Cooking gappu`; cropped, compressed WebP versions are in that folder's `web-ready` subfolder and copied to `public/photos/` (18 files, about 1 MB in total). The SVG placeholders were removed.
+  - Opening band: hero-1 to hero-5 as Rishabh named them (burger, South Indian spread, cocktails with pasta, pizza, Carvel soft-serve). Each has a wide crop (laptops) and a tall crop (phones).
+  - Grid: work-1 Petite Pie Shop (extra photo, no work-1 given), work-2 hot chocolate, work-3 three delivery-app screenshots on a warm backdrop, work-4 pancakes, work-5 cocktails, work-6 Jamie Oliver pizza (work-6.HEIC couldn't be read on this PC), work-7 Khoya coffee, work-8 Olive Garden cocktails (extra photo, no work-8 given).
+  - Unused: Snack packets (Khoya), work-3(3).PNG, work-6.HEIC.
+  - Still to confirm: client names for work-2, 3, 4, 5 (show "Client name"); that every name shown may appear publicly; hero-5 is only 1024 px, so a bigger file would look sharper.
+- `wrangler.jsonc` added (16 Dec) to fix the Cloudflare Workers deploy: static assets from `./dist`, Worker name `spaceflight-collective-website`, no Cloudflare adapter. Dry run passes. Not committed or pushed yet.
+- GitHub repo: `th3-cr0w/spaceflight-collective-website`. A push to `main` may deploy to production.
 - `docs/references.md` (reference study) and `docs/design.md` (decisions, tokens, photo brief).
-- **Not working yet:** the form doesn't send (needs the Cloudflare function, step 5); WhatsApp needs a number; client logos are placeholders.
+- **Not working yet:** the form doesn't send (needs the Cloudflare function, step 5); WhatsApp needs a number; client strip shows names, not logos.
 - `npm audit` reports 4 moderate warnings inside Astro's own build tools (css-what via svgo). They don't reach visitors. The suggested "fix" downgrades Astro, so it was skipped; recheck when Astro updates.
 - `AGENTS.md` came from Astro's starter (Astro's notes for AI agents).
 - **Not yet done:** Git save point (no `git init` or commit yet), GitHub repo, Cloudflare.

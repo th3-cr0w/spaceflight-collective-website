@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
-<defs><radialGradient id="g" cx="35%" cy="30%" r="90%"><stop offset="0" stop-color="#5b3420"/><stop offset="1" stop-color="#1d120c"/></radialGradient></defs>
-<rect width="100%" height="100%" fill="url(#g)"/>
-<g font-family="system-ui, sans-serif" text-anchor="middle" fill="#F6F1E9">
-<text x="50%" y="249.6" font-size="24" letter-spacing="3.5999999999999996" opacity="0.75">PLACEHOLDER PHOTO</text>
-<text x="50%" y="328.8" font-size="44" font-weight="700">Glossy chocolate dessert</text>
-<text x="50%" y="390.4" font-size="24" opacity="0.85">Dark and moody</text>
-</g></svg>

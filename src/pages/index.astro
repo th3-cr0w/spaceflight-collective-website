@@ -5,25 +5,26 @@ import "@fontsource/funnel-display/latin-500.css";
 import "@fontsource/funnel-display/latin-700.css";
 
 // Opening band: photos that fade into each other.
-// Swap each placeholder file for a real photo with the same name. Briefs live in docs/design.md.
+// Each photo has a wide crop (laptops) and a tall crop (phones) in public/photos.
 const heroPhotos = [
-	{ src: "/placeholders/hero-1.svg", alt: "Placeholder: burger, side-on, cheese melting", brief: "Burger, side-on · melting cheese · warm rim light" },
-	{ src: "/placeholders/hero-2.svg", alt: "Placeholder: North Indian spread from above", brief: "North Indian spread, overhead · hands reaching in" },
-	{ src: "/placeholders/hero-3.svg", alt: "Placeholder: cocktail being poured at a bar", brief: "Cocktail pour at the bar · amber light" },
-	{ src: "/placeholders/hero-4.svg", alt: "Placeholder: wood-fired pizza leaving the oven", brief: "Wood-fired pizza from the oven · flames behind" },
-	{ src: "/placeholders/hero-5.svg", alt: "Placeholder: drink can on a bold warm backdrop", brief: "Product hero shot · bold warm backdrop" },
+	{ name: "hero-1", alt: "Stacked burger with melted cheese and crispy onions on a dark slate" },
+	{ name: "hero-2", alt: "Idlis, vadas, chutney and sambar on a banana leaf, from above" },
+	{ name: "hero-3", alt: "Pink spritz cocktails raised over a plate of spaghetti" },
+	{ name: "hero-4", alt: "Wood-fired pizza with fresh toppings on an orange table" },
+	{ name: "hero-5", alt: "Carvel soft-serve swirl in a clear cup on a red backdrop" },
 ];
 
 // Work grid. "area" decides each tile's shape in the mixed-size grid (see .work-grid CSS).
+// "Client name" marks tiles still waiting for the real client.
 const work = [
-	{ area: "a", client: "Client name", project: "Restaurant campaign", service: "Photography", src: "/placeholders/work-1.svg", w: 1200, h: 1200, alt: "Placeholder: chef plating a dish" },
-	{ area: "b", client: "Client name", project: "Café launch", service: "Photography", src: "/placeholders/work-2.svg", w: 800, h: 1200, alt: "Placeholder: latte art from above" },
-	{ area: "d", client: "Client name", project: "Dessert menu", service: "Photography", src: "/placeholders/work-4.svg", w: 800, h: 800, alt: "Placeholder: glossy chocolate dessert" },
-	{ area: "e", client: "Client name", project: "Beverage launch", service: "Product", src: "/placeholders/work-5.svg", w: 800, h: 800, alt: "Placeholder: cold drink can with condensation" },
-	{ area: "f", client: "Client name", project: "Brand film", service: "Video", src: "/placeholders/work-6.svg", w: 800, h: 1200, alt: "Placeholder: crew lighting a dish on set" },
-	{ area: "c", client: "Client name", project: "Cloud kitchen", service: "Photography", src: "/placeholders/work-3.svg", w: 1600, h: 800, alt: "Placeholder: biryani shown on a delivery app" },
-	{ area: "h", client: "Client name", project: "Bakery social", service: "Social content", src: "/placeholders/work-8.svg", w: 800, h: 1200, alt: "Placeholder: bakery Instagram grid on a phone" },
-	{ area: "g", client: "Client name", project: "Snack packaging", service: "Design", src: "/placeholders/work-7.svg", w: 1600, h: 800, alt: "Placeholder: snack packs on a beige set" },
+	{ area: "a", client: "Petite Pie Shop", project: "Brunch table", service: "Photography", src: "/photos/work-1.webp", w: 1200, h: 1200, alt: "Brunch spread from above: croissant, salad, tart and white wine" },
+	{ area: "b", client: "Client name", project: "Café menu", service: "Photography", src: "/photos/work-2.webp", w: 800, h: 1200, alt: "Two mugs of hot chocolate with marshmallows and cinnamon" },
+	{ area: "d", client: "Client name", project: "Dessert menu", service: "Photography", src: "/photos/work-4.webp", w: 800, h: 800, alt: "Pancake stack with berries and a stream of syrup on black" },
+	{ area: "e", client: "Client name", project: "Drinks menu", service: "Photography", src: "/photos/work-5.webp", w: 800, h: 800, alt: "Red and yellow cocktails with lemons on a sunny table" },
+	{ area: "f", client: "Jamie Oliver", project: "Pizza menu", service: "Photography", src: "/photos/work-6.webp", w: 800, h: 1200, alt: "Pizza with rocket and red chilli on a wooden peel" },
+	{ area: "c", client: "Client name", project: "Delivery app menu", service: "Photography", src: "/photos/work-3.webp", w: 1600, h: 800, alt: "Three phone screens showing the dishes on a food delivery app" },
+	{ area: "h", client: "Olive Garden", project: "Cocktail menu", service: "Photography", src: "/photos/work-8.webp", w: 800, h: 1200, alt: "Sangria and spritz glasses surrounded by sliced citrus and apple" },
+	{ area: "g", client: "Khoya", project: "Coffee launch", service: "Product", src: "/photos/work-7.webp", w: 1600, h: 800, alt: "Khoya coffee pack beside a spoon of beans and a cup of black coffee" },
 ];
 
 const services = [
@@ -33,7 +34,7 @@ const services = [
 	{ title: "Design", line: "Menus, packaging and social posts that match the photos." },
 ];
 
-const clients = ["Olive Garden", "PF Chang's", "Client logo", "Client logo", "Client logo", "Client logo"];
+const clients = ["Olive Garden", "PF Chang's", "Jamie Oliver", "Carvel", "Khoya", "Petite Pie Shop"];
 const needs = ["Photography", "Video", "Design", "Social content", "Not sure yet"];
 const budgets = ["Up to ₹50k", "₹50k–1L", "₹1L–2L", "₹2L–4L", "₹4L+"];
 ---
@@ -65,18 +66,19 @@ const budgets = ["Up to ₹50k", "₹50k–1L", "₹1L–2L", "₹2L–4L", "₹
 			<section class="hero" aria-label="Introduction">
 				<div class="slides">
 					{heroPhotos.map((p, i) => (
-						<figure class="slide" style={`--i: ${i}`}>
+						<picture class="slide" style={`--i: ${i}`}>
+							<!-- Phones get the tall crop; everyone else the wide one -->
+							<source media="(max-width: 759px)" srcset={`/photos/${p.name}-tall.webp`} width="800" height="1000" />
 							<img
-								src={p.src}
-								alt={i === 0 ? p.alt : ""}
+								src={`/photos/${p.name}-wide.webp`}
+								alt={p.alt}
 								width="1600"
 								height="900"
 								loading={i === 0 ? "eager" : "lazy"}
 								fetchpriority={i === 0 ? "high" : "low"}
 								decoding="async"
 							/>
-							<figcaption aria-hidden="true">Placeholder photo · {p.brief}</figcaption>
-						</figure>
+						</picture>
 					))}
 				</div>
 				<div class="hero-text wrap">
@@ -381,7 +383,7 @@ const budgets = ["Up to ₹50k", "₹50k–1L", "₹1L–2L", "₹2L–4L", "₹
 		position: relative;
 		height: 68svh;
 		min-height: 440px;
-		padding-top: 7.5rem; /* room for the header and caption chip */
+		padding-top: 6rem; /* room for the header */
 		overflow: hidden;
 		display: flex;
 		align-items: flex-end;
@@ -397,21 +399,6 @@ const budgets = ["Up to ₹50k", "₹50k–1L", "₹1L–2L", "₹2L–4L", "₹
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-	}
-
-	/* Placeholder brief: a small chip under the menu, away from the headline */
-	.slide figcaption {
-		position: absolute;
-		z-index: 1;
-		top: 5.75rem;
-		right: var(--gutter);
-		max-width: calc(100% - 2 * var(--gutter));
-		font-size: 0.75rem;
-		font-weight: 500;
-		padding: 0.35rem 0.8rem;
-		border-radius: 999px;
-		background: rgba(18, 17, 16, 0.6);
-		color: var(--muted);
 	}
 
 	.slide {
@@ -441,6 +428,7 @@ const budgets = ["Up to ₹50k", "₹50k–1L", "₹1L–2L", "₹2L–4L", "₹
 		position: absolute;
 		inset: 0;
 		background:
+			linear-gradient(to right, rgba(18, 17, 16, 0.55), transparent 60%),
 			linear-gradient(to bottom, rgba(18, 17, 16, 0.55), transparent 30%),
 			linear-gradient(to top, rgba(18, 17, 16, 0.92), rgba(18, 17, 16, 0.2) 55%, transparent);
 	}
